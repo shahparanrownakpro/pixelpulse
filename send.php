@@ -6,12 +6,12 @@
  *
  * SETUP: change these two lines.
  *   TO_EMAIL   – where you want to receive new leads
- *   FROM_EMAIL – an address on your own domain (create it in Hostinger → Emails),
+ *   FROM_EMAIL – an address on your own domain (create it in Hostinger → Emails for shahparanrownak.net),
  *                otherwise notifications may land in spam
  */
 declare(strict_types=1);
 const TO_EMAIL   = 'shahparanrownak@gmail.com';
-const FROM_EMAIL = 'no-reply@adsmarketers.com';
+const FROM_EMAIL = 'no-reply@shahparanrownak.net';
 
 require __DIR__ . '/app/bootstrap.php';
 

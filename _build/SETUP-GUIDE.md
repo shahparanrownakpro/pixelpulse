@@ -19,7 +19,7 @@
 ## ৩. ইমেইল নোটিফিকেশন
 `send.php`-এর একদম উপরে দুটো লাইন আছে:
 - `TO_EMAIL`: যে ইমেইলে লিডের নোটিফিকেশন পেতে চাও
-- `FROM_EMAIL`: hPanel → Emails থেকে `no-reply@adsmarketers.com` বানিয়ে এখানে বসাও
+- `FROM_EMAIL`: hPanel → Emails → `shahparanrownak.net`-এ `no-reply@shahparanrownak.net` মেইলবক্স বানাও (কোডে আগে থেকেই বসানো আছে)
 
 ## ৪. টেস্ট
 1. মোবাইল ডেটা দিয়ে, অথবা incognito মোডে সাইটটা খুলে কয়েকটা পেজ ঘোরো।
