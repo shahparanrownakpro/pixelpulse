@@ -1,0 +1,5 @@
+# Live data stays on the server, never in Git
+data/*.sqlite
+data/*.sqlite-*
+data/leads-backup.csv
+.DS_Store

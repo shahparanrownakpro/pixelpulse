@@ -1,0 +1,4 @@
+geo4.bin / geo6.bin are converted from ip-location-db "geo-whois-asn-country"
+(https://github.com/sapics/ip-location-db). The statistics data provided by the
+Number Resource Organization (NRO, https://www.nro.net/) is licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).

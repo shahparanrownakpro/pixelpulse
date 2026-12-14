@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Pixel &amp; Conversions API FAQ | PixelPulse</title>
+<meta name="description" content="Answers to common Meta Pixel and Conversions API questions: duplicate purchase events, missing purchase value, event deduplication, Event Match Quality and how PixelPulse checks your store.">
+<link rel="canonical" href="https://pixelpulse.adsmarketers.com/faq/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Ads Marketers">
+<meta name="theme-color" content="#8f00ff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PixelPulse by Ads Marketers">
+<meta property="og:title" content="Meta Pixel &amp; Conversions API FAQ | PixelPulse">
+<meta property="og:description" content="Answers to common Meta Pixel and Conversions API questions: duplicate purchase events, missing purchase value, event deduplication, Event Match Quality and how PixelPulse checks your store.">
+<meta property="og:url" content="https://pixelpulse.adsmarketers.com/faq/">
+<meta property="og:image" content="https://pixelpulse.adsmarketers.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PixelPulse – Free Meta Pixel and Conversions API checker">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta Pixel &amp; Conversions API FAQ | PixelPulse">
+<meta name="twitter:description" content="Answers to common Meta Pixel and Conversions API questions: duplicate purchase events, missing purchase value, event deduplication, Event Match Quality and how PixelPulse checks your store.">
+<meta name="twitter:image" content="https://pixelpulse.adsmarketers.com/og-image.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://adsmarketers.com/#org",
+   "name": "Ads Marketers",
+   "url": "https://adsmarketers.com/",
+   "logo": "https://adsmarketers.com/assets/logo.png",
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "Ads Marketers Technologies"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://pixelpulse.adsmarketers.com/#website",
+   "url": "https://pixelpulse.adsmarketers.com/",
+   "name": "PixelPulse",
+   "publisher": {
+    "@id": "https://adsmarketers.com/#org"
+   },
+   "inLanguage": "en-US"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://pixelpulse.adsmarketers.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "FAQ",
+     "item": "https://pixelpulse.adsmarketers.com/faq/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I know if my Meta Pixel is working correctly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A pixel can load and still send wrong data. Check that every key event (PageView, ViewContent, AddToCart, InitiateCheckout, Purchase) fires once, carries the right value and currency, and has an event ID so it can be matched with Conversions API events. PixelPulse checks all of this for you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why are my Facebook purchase events duplicated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Duplicates usually happen when more than one system sends events to the same pixel, for example a theme code snippet plus a tracking app, Google Tag Manager plus the Shopify Facebook & Instagram app, or browser and server events without a shared event ID."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do my purchases show no value in Meta Ads Manager?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Purchase event is reaching Meta without the value and currency parameters, or one source (often the server-side connection) sends them while another does not. Without a value, Meta cannot report revenue or use value-based bidding."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Meta Conversions API and do I need it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Conversions API (CAPI) sends events from your server directly to Meta, so ad blockers and browser privacy limits cannot stop them. If Meta ads are a meaningful sales channel for your store, running the Pixel and CAPI together, with deduplication, gives Meta more complete data to optimize your ads."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is event deduplication?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When the same event is sent by both the browser Pixel and the Conversions API, Meta needs a matching event name and event ID on both so it can count the event once. Without a shared event ID, one purchase can be counted twice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Event Match Quality?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Event Match Quality is a score in Meta Events Manager that shows how well the customer information sent with your events (such as hashed email or phone) helps Meta match them to Facebook and Instagram accounts. Better matching usually means better ad delivery and attribution."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you check my Conversions API from the outside?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Partly. The free check looks at what your store sends from the browser, which shows whether events are set up for deduplication. Server-side events and Purchase tracking can only be fully verified with access to your Meta Events Manager, which is part of the Full Audit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you need my password or admin access?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The free check only looks at your public store pages. For a Full Audit or a fix, you add us as a partner in your Meta Business account, which you can remove at any time. We never ask for your passwords."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which platforms do you support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Shopify and WooCommerce are our main focus. We can also check stores on Shopify Plus, BigCommerce, Wix, Squarespace, Magento (Adobe Commerce), Webflow and custom-coded sites."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does the free check take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You will receive your tracking report by email within 48 hours of sending your store URL."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is PixelPulse made by Meta?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. PixelPulse is an independent tool and service by Ads Marketers. It is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="topbar">PixelPulse is a product of <a href="https://adsmarketers.com/">Ads Marketers</a>, a full-funnel growth agency for e-commerce brands. <a href="https://adsmarketers.com/">Visit main site →</a></div>
+<header>
+  <div class="nav">
+    <a href="/" class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a0099"/><stop offset=".5" stop-color="#8f00ff"/><stop offset="1" stop-color="#c07fff"/></linearGradient></defs><rect width="36" height="36" rx="11" fill="url(#lg)"/><path d="M6 19h6l3-8 5 14 3-6h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>PixelPulse</b><small>by Ads Marketers</small></span></a>
+    <nav aria-label="Main">
+      <ul><li><a href="/what-we-check/">What we check</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/faq/" aria-current="page">FAQ</a></li><li><a class="ext" href="https://adsmarketers.com/">Ads Marketers ↗</a></li></ul>
+    </nav>
+    <div class="nav-r">
+      <a href="/free-check/" class="btn btn-p">Free check</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile"><a href="/what-we-check/">What we check<span aria-hidden="true">→</span></a><a href="/how-it-works/">How it works<span aria-hidden="true">→</span></a><a href="/pricing/">Pricing<span aria-hidden="true">→</span></a><a href="/faq/" aria-current="page">FAQ<span aria-hidden="true">→</span></a><a href="/free-check/">Free tracking check<span aria-hidden="true">→</span></a><a class="ext" href="https://adsmarketers.com/">Ads Marketers main site<span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+
+<section class="page-hero center">
+  <div class="gridbg" aria-hidden="true"></div><div class="glow a" aria-hidden="true"></div>
+  <div class="wrap center" style="position:relative">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">FAQ</li></ol></nav>
+    <span class="chip"><i>✦</i>FAQ</span>
+    <h1>Questions <span class="serif">store owners</span> ask</h1>
+    <p class="lead">Straight answers about Meta Pixel, the Conversions API and how PixelPulse checks your tracking.</p>
+  </div>
+</section>
+<section style="padding-top:8px"><div class="wrap"><div class="faq"><details><summary>How do I know if my Meta Pixel is working correctly?</summary><p>A pixel can load and still send wrong data. Check that every key event (PageView, ViewContent, AddToCart, InitiateCheckout, Purchase) fires once, carries the right value and currency, and has an event ID so it can be matched with Conversions API events. PixelPulse checks all of this for you.</p></details>
+<details><summary>Why are my Facebook purchase events duplicated?</summary><p>Duplicates usually happen when more than one system sends events to the same pixel, for example a theme code snippet plus a tracking app, Google Tag Manager plus the Shopify Facebook &amp; Instagram app, or browser and server events without a shared event ID.</p></details>
+<details><summary>Why do my purchases show no value in Meta Ads Manager?</summary><p>The Purchase event is reaching Meta without the value and currency parameters, or one source (often the server-side connection) sends them while another does not. Without a value, Meta cannot report revenue or use value-based bidding.</p></details>
+<details><summary>What is the Meta Conversions API and do I need it?</summary><p>The Conversions API (CAPI) sends events from your server directly to Meta, so ad blockers and browser privacy limits cannot stop them. If Meta ads are a meaningful sales channel for your store, running the Pixel and CAPI together, with deduplication, gives Meta more complete data to optimize your ads.</p></details>
+<details><summary>What is event deduplication?</summary><p>When the same event is sent by both the browser Pixel and the Conversions API, Meta needs a matching event name and event ID on both so it can count the event once. Without a shared event ID, one purchase can be counted twice.</p></details>
+<details><summary>What is Event Match Quality?</summary><p>Event Match Quality is a score in Meta Events Manager that shows how well the customer information sent with your events (such as hashed email or phone) helps Meta match them to Facebook and Instagram accounts. Better matching usually means better ad delivery and attribution.</p></details>
+<details><summary>Can you check my Conversions API from the outside?</summary><p>Partly. The free check looks at what your store sends from the browser, which shows whether events are set up for deduplication. Server-side events and Purchase tracking can only be fully verified with access to your Meta Events Manager, which is part of the Full Audit.</p></details>
+<details><summary>Do you need my password or admin access?</summary><p>No. The free check only looks at your public store pages. For a Full Audit or a fix, you add us as a partner in your Meta Business account, which you can remove at any time. We never ask for your passwords.</p></details>
+<details><summary>Which platforms do you support?</summary><p>Shopify and WooCommerce are our main focus. We can also check stores on Shopify Plus, BigCommerce, Wix, Squarespace, Magento (Adobe Commerce), Webflow and custom-coded sites.</p></details>
+<details><summary>How long does the free check take?</summary><p>You will receive your tracking report by email within 48 hours of sending your store URL.</p></details>
+<details><summary>Is PixelPulse made by Meta?</summary><p>No. PixelPulse is an independent tool and service by Ads Marketers. It is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc.</p></details></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="center rv"><h2 style="font-size:clamp(24px,3vw,32px)">Keep exploring</h2></div><div class="links3"><a class="card lcard rv" href="/what-we-check/"><h3>What we check</h3><p>The 8 tracking checks we run on every store, and a sample report.</p><span class="go">Read more →</span></a><a class="card lcard rv" href="/how-it-works/"><h3>How it works</h3><p>From your store URL to a clear report in four simple steps.</p><span class="go">Read more →</span></a><a class="card lcard rv" href="/pricing/"><h3>Pricing</h3><p>Start free. Pay only if you want a full audit or a done-for-you fix.</p><span class="go">Read more →</span></a></div></div></section>
+
+<section>
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>Still unsure? <span class="serif">Let us check.</span></h2>
+      <p class="lead">Your free tracking check takes one minute to request.</p>
+      <a href="/free-check/" class="btn btn-p">Check my store free <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="https://adsmarketers.com/" aria-label="Ads Marketers – Grow with Experts"><img src="https://adsmarketers.com/assets/logo.png" alt="Ads Marketers – Grow with Experts" width="188" height="28" loading="lazy"></a>
+      <nav aria-label="Footer">
+        <a href="/what-we-check/">What we check</a>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/free-check/">Free check</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://adsmarketers.com/">Ads Marketers ↗</a>
+      </nav>
+      <div>© <span id="yr">2026</span> Ads Marketers Technologies</div>
+    </div>
+    <p class="disclaimer">PixelPulse is an independent service and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. Meta, Facebook and Instagram are trademarks of Meta Platforms, Inc. Shopify and WooCommerce are trademarks of their respective owners.</p>
+  </div>
+</footer>
+<script src="/assets/main.js?v=2" defer></script>
+<script src="/assets/track.js?v=3" defer></script>
+</body>
+</html>
