@@ -27,12 +27,19 @@ function f(string $k, int $max = 200): string {
 }
 
 $store = f('store'); $email = f('email');
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !filter_var($store, FILTER_VALIDATE_URL)) {
+// Phone: country code from the dropdown ("US:+1") + the local number
+$cc = f('cc', 12);
+$dial = preg_match('/^[A-Z]{2}:\+(\d{1,4})$/', $cc, $m) ? $m[1] : '';
+$digits = preg_replace('/\D+/', '', f('phone', 30));
+if ($dial !== '' && str_starts_with($digits, $dial) && strlen($digits) > 10) $digits = substr($digits, strlen($dial)); // they typed the code too
+$digits = ltrim($digits, '0') ?: $digits;
+$phone = ($dial !== '' && strlen($digits) >= 5 && strlen($digits) <= 15) ? "+$dial $digits" : '';
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !filter_var($store, FILTER_VALIDATE_URL) || $phone === '') {
     header('Location: /free-check/?error=1#audit'); exit;
 }
 $lead = [
     'store' => $store, 'email' => $email, 'platform' => f('platform', 40), 'spend' => f('spend', 40),
-    'issue' => f('issue', 80), 'setup' => f('setup', 80), 'notes' => f('notes', 1000),
+    'issue' => f('issue', 80), 'setup' => f('setup', 80), 'notes' => f('notes', 1000), 'phone' => $phone,
 ];
 $sid = f('pp_sid', 40); $vid = f('pp_vid', 40); $page = f('pp_page', 200);
 $ip = client_ip();
@@ -53,9 +60,9 @@ try {
         $st->execute([$vid]);
         if ($v = $st->fetch()) { [$channel, $source, $landing] = [$v['first_channel'], $v['first_source'], $v['first_landing']]; }
     }
-    $pdo->prepare('INSERT INTO leads(ts,store,email,platform,spend,issue,setup,notes,ip,country,session_id,visitor_id,channel,source,landing,form_page,updated)
-                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-        ->execute([time(), $lead['store'], $lead['email'], $lead['platform'], $lead['spend'], $lead['issue'], $lead['setup'], $lead['notes'],
+    $pdo->prepare('INSERT INTO leads(ts,store,email,platform,spend,issue,setup,notes,phone,ip,country,session_id,visitor_id,channel,source,landing,form_page,updated)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+        ->execute([time(), $lead['store'], $lead['email'], $lead['platform'], $lead['spend'], $lead['issue'], $lead['setup'], $lead['notes'], $lead['phone'],
             $ip, $country, valid_id($sid) ? $sid : null, valid_id($vid) ? $vid : null, $channel, $source, $landing, $page, time()]);
 } catch (Throwable $e) {
     error_log('PixelPulse send.php: ' . $e->getMessage());
@@ -72,7 +79,7 @@ if ($fh) {
 // Email notification
 $subject = "New PixelPulse lead: $store";
 $body = "New free tracking check request\n\n"
-      . "Store:    {$lead['store']}\nEmail:    {$lead['email']}\nPlatform: {$lead['platform']}\n"
+      . "Store:    {$lead['store']}\nEmail:    {$lead['email']}\nPhone:    {$lead['phone']}\nWhatsApp: https://wa.me/" . preg_replace('/\D/', '', $lead['phone']) . "\nPlatform: {$lead['platform']}\n"
       . "Ad spend: {$lead['spend']}\nProblem:  {$lead['issue']}\nSetup:    {$lead['setup']}\nNotes:    {$lead['notes']}\n\n"
       . "Country:  $country\nSource:   $channel / $source\nLanded on: $landing\n"
       . "Time:     " . date('Y-m-d H:i') . "\n\nOpen dashboard: https://" . ($_SERVER['HTTP_HOST'] ?? '') . "/pixelloadkori/#leads\n";

@@ -86,6 +86,21 @@ SETUP = ["Shopify Facebook & Instagram app", "Official WooCommerce Meta plugin",
          "Server-side GTM or tracking gateway", "Third-party tracking app", "Pixel code in theme",
          "A developer or agency set it up", "Not sure"]
 
+DIAL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dial_codes.json")))
+POPULAR = ["US", "CA", "GB", "AU", "AE", "BD", "IN", "DE", "SG", "NZ"]
+def flag(cc):
+    return "".join(chr(127397 + ord(c)) for c in cc)
+def dial_opts():
+    by = {r: (n, c) for n, r, c in DIAL}
+    def o(r):
+        n, c = by[r]
+        sel = " selected" if r == "US" else ""
+        return f'<option value="{r}:+{c}" data-l="{flag(r)} +{c}"{sel}>{flag(r)} {html.escape(n)} (+{c})</option>'
+    top = "".join(o(r) for r in POPULAR if r in by)
+    rest = "".join(o(r) for n, r, c in DIAL if r not in POPULAR).replace(" selected", "")
+    return f'<optgroup label="Popular">{top}</optgroup><optgroup label="All countries">{rest}</optgroup>'
+DIAL_OPTS = None
+
 def opts(lst, placeholder=None):
     o = f'<option value="" disabled selected>{placeholder}</option>' if placeholder else ""
     return o + "".join(f"<option>{html.escape(x)}</option>" for x in lst)
@@ -108,6 +123,11 @@ def form(full=True, fid="audit"):
         <input id="store-{fid}" name="store" type="url" inputmode="url" autocomplete="url" placeholder="https://yourstore.com" required>
         <label for="email-{fid}">Work email</label>
         <input id="email-{fid}" name="email" type="email" autocomplete="email" placeholder="you@yourstore.com" required>
+        <label for="phone-{fid}">Mobile / WhatsApp number</label>
+        <div class="phone">
+          <div class="cc"><span class="cc-l" aria-hidden="true">🇺🇸 +1</span><select id="cc-{fid}" name="cc" aria-label="Country code">{dial_opts()}</select></div>
+          <input id="phone-{fid}" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="555 123 4567" pattern="[0-9 ()+.-]{{5,20}}" required>
+        </div>
         <div class="two">
           <div>
             <label for="platform-{fid}">Platform</label>
@@ -167,7 +187,7 @@ def head(title, desc, path, schema_graph, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <noscript><style>.rv{{opacity:1;transform:none}}</style></noscript>
 </head>
 <body>
@@ -245,7 +265,7 @@ FOOTER = f'''
     <p class="disclaimer">PixelPulse is an independent service and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. Meta, Facebook and Instagram are trademarks of Meta Platforms, Inc. Shopify and WooCommerce are trademarks of their respective owners.</p>
   </div>
 </footer>
-<script src="/assets/main.js?v=2" defer></script>
+<script src="/assets/main.js?v=3" defer></script>
 <script src="/assets/track.js?v=3" defer></script>
 </body>
 </html>

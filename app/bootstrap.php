@@ -28,7 +28,8 @@ function db(): PDO {
 
 function migrate(PDO $pdo): void {
     $v = (int)$pdo->query('PRAGMA user_version')->fetchColumn();
-    if ($v >= 1) return;
+    if ($v === 1) { $pdo->exec("ALTER TABLE leads ADD COLUMN phone TEXT DEFAULT ''; PRAGMA user_version = 2;"); return; }
+    if ($v >= 2) return;
     $pdo->exec(<<<SQL
     CREATE TABLE IF NOT EXISTS visitors (
       id TEXT PRIMARY KEY, first_seen INTEGER, last_seen INTEGER, sessions INTEGER DEFAULT 0,
@@ -57,14 +58,14 @@ function migrate(PDO $pdo): void {
     CREATE INDEX IF NOT EXISTS ix_ev_ts ON events(ts);
     CREATE TABLE IF NOT EXISTS leads (
       id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, store TEXT, email TEXT, platform TEXT, spend TEXT,
-      issue TEXT, setup TEXT, notes TEXT, ip TEXT, country TEXT, session_id TEXT, visitor_id TEXT,
+      issue TEXT, setup TEXT, notes TEXT, phone TEXT DEFAULT '', ip TEXT, country TEXT, session_id TEXT, visitor_id TEXT,
       channel TEXT, source TEXT, landing TEXT, form_page TEXT,
       status TEXT DEFAULT 'New', value REAL DEFAULT 0, admin_notes TEXT DEFAULT '', updated INTEGER
     );
     CREATE INDEX IF NOT EXISTS ix_leads_ts ON leads(ts);
     CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT);
     CREATE TABLE IF NOT EXISTS login_attempts (ip_hash TEXT, ts INTEGER);
-    PRAGMA user_version = 1;
+    PRAGMA user_version = 2;
     SQL);
 }
 

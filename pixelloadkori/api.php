@@ -62,7 +62,7 @@ case 'overview': {
     $top = fn($col, $lim = 6) => q("SELECT COALESCE(NULLIF($col,''),'Unknown') k, COUNT(*) n FROM sessions s WHERE started BETWEEN ? AND ? $fw GROUP BY k ORDER BY n DESC LIMIT $lim", array_merge([$F, $T], $fp));
     $pages = q("SELECT p.path k, COUNT(*) n FROM pageviews p JOIN sessions s ON s.id=p.session_id WHERE p.ts BETWEEN ? AND ? $fw GROUP BY p.path ORDER BY n DESC LIMIT 6", array_merge([$F, $T], $fp));
     $live = (int)q1('SELECT COUNT(*) FROM sessions WHERE last_seen >= ?', [time() - 300]);
-    $leads = q('SELECT id, ts, store, email, country, channel, source, status FROM leads ORDER BY ts DESC LIMIT 6');
+    $leads = q('SELECT id, ts, store, email, phone, country, channel, source, status FROM leads ORDER BY ts DESC LIMIT 6');
     json_out(compact('cur', 'prev', 'series', 'lead_series', 'hourly', 'pages', 'live', 'leads') + [
         'channels' => $top('channel'), 'countries' => $top('country'), 'devices' => $top('device', 4), 'from' => $F, 'to' => $T,
     ]);
@@ -202,7 +202,7 @@ case 'session': {
 case 'leads': {
     $w = []; $p = [];
     if (!empty($_GET['status'])) { $w[] = 'status=?'; $p[] = $_GET['status']; }
-    if (!empty($_GET['q'])) { $w[] = '(store LIKE ? OR email LIKE ? OR notes LIKE ? OR admin_notes LIKE ?)'; $l = '%' . $_GET['q'] . '%'; array_push($p, $l, $l, $l, $l); }
+    if (!empty($_GET['q'])) { $w[] = '(store LIKE ? OR email LIKE ? OR phone LIKE ? OR notes LIKE ? OR admin_notes LIKE ?)'; $l = '%' . $_GET['q'] . '%'; array_push($p, $l, $l, $l, $l, $l); }
     if (empty($_GET['all'])) { $w[] = 'ts BETWEEN ? AND ?'; array_push($p, $F, $T); }
     $where = $w ? 'WHERE ' . implode(' AND ', $w) : '';
     $rows = q("SELECT * FROM leads $where ORDER BY ts DESC LIMIT 500", $p);
@@ -211,9 +211,9 @@ case 'leads': {
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename="pixelpulse-leads-' . date('Y-m-d') . '.csv"');
         $out = fopen('php://output', 'w');
-        fputcsv($out, ['Date', 'Store', 'Email', 'Platform', 'Ad spend', 'Problem', 'Setup', 'Notes', 'Country', 'Channel', 'Source', 'Landing page', 'Form page', 'Status', 'Deal value', 'Admin notes']);
+        fputcsv($out, ['Date', 'Store', 'Email', 'Phone', 'Platform', 'Ad spend', 'Problem', 'Setup', 'Notes', 'Country', 'Channel', 'Source', 'Landing page', 'Form page', 'Status', 'Deal value', 'Admin notes']);
         foreach ($rows as $r) {
-            $line = [date('Y-m-d H:i', (int)$r['ts']), $r['store'], $r['email'], $r['platform'], $r['spend'], $r['issue'], $r['setup'], $r['notes'], $r['country'], $r['channel'], $r['source'], $r['landing'], $r['form_page'], $r['status'], $r['value'], $r['admin_notes']];
+            $line = [date('Y-m-d H:i', (int)$r['ts']), $r['store'], $r['email'], $r['phone'], $r['platform'], $r['spend'], $r['issue'], $r['setup'], $r['notes'], $r['country'], $r['channel'], $r['source'], $r['landing'], $r['form_page'], $r['status'], $r['value'], $r['admin_notes']];
             fputcsv($out, array_map(fn($x) => preg_match('/^[=+\-@]/', (string)$x) ? "'" . $x : $x, $line));
         }
         exit;

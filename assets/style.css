@@ -285,3 +285,10 @@ textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px var(--pgl
 
 @media (max-width:900px){.links3{grid-template-columns:1fr}.am-band{grid-template-columns:1fr;padding:28px}}
 @media (max-width:560px){.page-hero{padding:40px 0 24px}.topbar{font-size:12.5px}}
+
+/* phone with country code */
+.phone{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}
+.cc{position:relative}
+.cc-l{display:flex;align-items:center;min-height:48px;padding:0 34px 0 14px;background:var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6274' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1px solid var(--line2);border-radius:14px;font-size:16px;white-space:nowrap;overflow:hidden}
+.cc select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.cc:focus-within .cc-l{border-color:var(--p);box-shadow:0 0 0 4px var(--pglow)}

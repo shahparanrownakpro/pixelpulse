@@ -99,7 +99,7 @@ $csrf = $logged ? csrf_token() : '';
   </div>
 </div>
 <script>window.PP={csrf:<?= json_encode($csrf) ?>};</script>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 <?php endif; ?>
 </body>
 </html>

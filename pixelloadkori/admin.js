@@ -249,13 +249,13 @@
         return '<div class="card kpi' + (s === 'New' ? ' hi' : '') + '"><div class="l">' + s + '</div><div class="v">' + num(sm[s] ? sm[s].n : 0) + '</div>' + (s === 'Won' ? '<span class="d up">$' + num(won) + ' won</span>' : '') + '</div>';
       }).join('') + '</div>';
       html += '<div class="card"><div class="toolbar">' +
-        '<input type="search" id="lq" placeholder="Search store, email, notes" value="' + esc(leadQ.q) + '">' +
+        '<input type="search" id="lq" placeholder="Search store, email, phone, notes" value="' + esc(leadQ.q) + '">' +
         '<select id="ls"><option value="">All statuses</option>' + STATUSES.map(function (s) { return '<option' + (leadQ.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
         '<select id="la"><option value="1"' + (leadQ.all ? ' selected' : '') + '>All time</option><option value=""' + (!leadQ.all ? ' selected' : '') + '>Selected dates only</option></select>' +
         '<a class="btn ghost sm" href="api.php?a=leads&format=csv&' + qs(leadQ) + '">Export CSV</a></div>' +
         table([
           { t: 'Received', f: function (r) { return esc(dt(r.ts)); } },
-          { t: 'Store', f: function (r) { return '<b>' + esc(r.store.replace(/^https?:\/\//, '')) + '</b><br><span class="muted">' + esc(r.email) + '</span>'; } },
+          { t: 'Store', f: function (r) { return '<b>' + esc(r.store.replace(/^https?:\/\//, '')) + '</b><br><span class="muted">' + esc(r.email) + (r.phone ? '<br>' + esc(r.phone) : '') + '</span>'; } },
           { t: 'Platform · Spend', f: function (r) { return esc(r.platform) + '<br><span class="muted">' + esc(r.spend || '–') + '</span>'; } },
           { t: 'Problem', f: function (r) { return esc(r.issue || '–'); } },
           { t: 'Came from', f: function (r) { return country(r.country) + '<br>' + chBadge(r.channel) + ' ' + esc(r.source || ''); } },
@@ -274,6 +274,7 @@
     if (!r) { api('leads', { all: '1' }).then(function (d) { leadsCache = d.rows; if (leadsCache.find(function (x) { return +x.id === id; })) openLead(id); }); return; }
     drawer('<div class="dhead"><div><h2>' + esc(r.store.replace(/^https?:\/\//, '')) + '</h2><span class="muted">' + esc(dt(r.ts)) + ' · ' + statusBadge(r.status) + '</span></div><button class="x" type="button" aria-label="Close">×</button></div>' +
       '<dl class="facts">' + [['Store URL', '<a href="' + esc(r.store) + '" target="_blank" rel="noopener noreferrer">' + esc(r.store) + '</a>'], ['Email', '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>'],
+        ['Phone', r.phone ? '<a href="tel:' + esc(r.phone.replace(/\s/g, '')) + '">' + esc(r.phone) + '</a> · <a href="https://wa.me/' + esc(r.phone.replace(/\D/g, '')) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' : '–'],
         ['Platform', esc(r.platform)], ['Monthly ad spend', esc(r.spend || '–')], ['Main problem', esc(r.issue || '–')], ['Tracking setup', esc(r.setup || '–')],
         ['Country', country(r.country)], ['Came from', chBadge(r.channel) + ' ' + esc(r.source || '')], ['First landed on', '<span class="path">' + esc(r.landing || '–') + '</span>'], ['Form filled on', '<span class="path">' + esc(r.form_page || '–') + '</span>']]
         .map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>' +
