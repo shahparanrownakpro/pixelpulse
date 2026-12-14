@@ -374,7 +374,7 @@ home = head("Free Meta Pixel & Conversions API Checker | PixelPulse by Ads Marke
   <div class="glow a" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
-      <span class="chip"><i>✦</i>Meta Pixel &amp; Conversions API Checker</span>
+      <span class="chip"><i>✦</i>Free Meta Pixel &amp; CAPI Checker for US stores</span>
       <h1>Is your Meta Pixel <span class="serif">lying</span> to your ads?</h1>
       <p class="lead">Duplicate purchases, missing order values, events that never reach Meta. Broken tracking quietly teaches your ads to optimize for the wrong people. Get a free tracking check for your Shopify or WooCommerce store and see exactly what's wrong.</p>
       <div class="cta-row">
