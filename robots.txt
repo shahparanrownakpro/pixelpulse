@@ -28,4 +28,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://pixelpulse.adsmarketers.com/sitemap.xml
+Sitemap: https://shahparanrownak.net/sitemap.xml

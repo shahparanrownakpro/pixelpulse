@@ -4,7 +4,7 @@ Shared header/footer/form live here so every page stays consistent."""
 import json, os, html
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-BASE = "https://pixelpulse.adsmarketers.com"
+BASE = "https://shahparanrownak.net"
 MAIN = "https://adsmarketers.com/"
 DATE = "2026-12-15"
 
@@ -152,7 +152,7 @@ def head(title, desc, path, schema_graph, noindex=False):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/og-image.png">
+<meta property="og:image" content="{BASE}/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PixelPulse – Free Meta Pixel and Conversions API checker">
@@ -160,7 +160,7 @@ def head(title, desc, path, schema_graph, noindex=False):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
-<meta name="twitter:image" content="{BASE}/og-image.png">
+<meta name="twitter:image" content="{BASE}/og-image.png?v=2">
 <script type="application/ld+json">
 {ld}
 </script>

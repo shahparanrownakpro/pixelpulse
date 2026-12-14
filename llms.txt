@@ -5,12 +5,12 @@
 PixelPulse walks a store like a shopper (home, product, cart, checkout) and records every event sent to Meta. It reports duplicate events, missing value/currency/content_ids, missing event IDs needed for CAPI deduplication, missing advanced matching and missing _fbp/_fbc cookies, with a tracking score out of 100, emailed within 48 hours.
 
 ## Pages
-- [Home](https://pixelpulse.adsmarketers.com/): overview and free check form
-- [Free check](https://pixelpulse.adsmarketers.com/free-check/): request a free tracking check
-- [What we check](https://pixelpulse.adsmarketers.com/what-we-check/): the 8 checks, sample report, free vs full audit
-- [How it works](https://pixelpulse.adsmarketers.com/how-it-works/): the 4-step process
-- [Pricing](https://pixelpulse.adsmarketers.com/pricing/): plans and prices
-- [FAQ](https://pixelpulse.adsmarketers.com/faq/): Meta Pixel, CAPI, deduplication and Event Match Quality answers
+- [Home](https://shahparanrownak.net/): overview and free check form
+- [Free check](https://shahparanrownak.net/free-check/): request a free tracking check
+- [What we check](https://shahparanrownak.net/what-we-check/): the 8 checks, sample report, free vs full audit
+- [How it works](https://shahparanrownak.net/how-it-works/): the 4-step process
+- [Pricing](https://shahparanrownak.net/pricing/): plans and prices
+- [FAQ](https://shahparanrownak.net/faq/): Meta Pixel, CAPI, deduplication and Event Match Quality answers
 
 ## Prices (USD)
 - Free Check: $0

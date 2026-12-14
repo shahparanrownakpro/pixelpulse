@@ -3,14 +3,14 @@
 `site/` ফোল্ডারের ভেতরের সব ফাইল আপলোড করবে। এই গাইড ফাইলটা আপলোড করার দরকার নেই।
 
 ## ১. আপলোড
-1. Hostinger hPanel → File Manager → `pixelpulse.adsmarketers.com`-এর ফোল্ডারে যাও।
+1. Hostinger hPanel → File Manager → `shahparanrownak.net`-এর ফোল্ডারে যাও।
 2. পুরোনো ফাইলগুলো মুছে দাও। তবে আগে থেকে লিড জমে থাকলে আগে সেগুলোর ব্যাকআপ নিয়ে রাখো।
 3. `site/` ফোল্ডারের **ভেতরের** সব ফাইল আর ফোল্ডার আপলোড করো। লুকানো `.htaccess` ফাইলগুলোও যাওয়া চাই: `/`, `app/`, `data/` এই তিন জায়গায়।
 4. hPanel → Advanced → PHP Configuration-এ গিয়ে দেখো PHP 8.1 বা তার নতুন version চালু আছে, আর `pdo_sqlite` extension-এ টিক দেওয়া আছে। Hostinger-এ এটা সাধারণত আগে থেকেই চালু থাকে।
 5. `data/` ফোল্ডারে লেখার অনুমতি লাগবে (permission 755)। ডেটাবেস ফাইল প্রথম ভিজিটেই নিজে থেকে তৈরি হবে।
 
 ## ২. প্রথমবার লগইন
-1. `https://pixelpulse.adsmarketers.com/pixelloadkori/` খোলো। এই ঠিকানা কাউকে দেবে না।
+1. `https://shahparanrownak.net/pixelloadkori/` খোলো। এই ঠিকানা কাউকে দেবে না।
 2. প্রথমবার পাসওয়ার্ড তৈরির ফর্ম আসবে। কমপক্ষে ১০ অক্ষরের একটা শক্ত পাসওয়ার্ড দাও।
 3. যে ব্রাউজারে dashboard একবার খুলবে, সেই ব্রাউজার থেকে তোমার নিজের ভিজিট আর গোনা হবে না। ফোনেও একবার dashboard খুলে রাখো।
 
@@ -25,7 +25,7 @@
 1. মোবাইল ডেটা দিয়ে, অথবা incognito মোডে সাইটটা খুলে কয়েকটা পেজ ঘোরো।
 2. `/pixelloadkori/` → **Real-time** খুলে দেখো নিজেকে দেখা যাচ্ছে কি না।
 3. Free check ফর্ম একবার পূরণ করো। তারপর **Leads**-এ লিডটা আসে কি না, আর ইমেইল আসে কি না দেখো।
-4. ব্রাউজারে `https://pixelpulse.adsmarketers.com/data/geo4.bin` খুলে দেখো। **403 / Forbidden** আসা উচিত। যদি ফাইল ডাউনলোড হয়ে যায়, তাহলে `.htaccess` ঠিকমতো আপলোড হয়নি।
+4. ব্রাউজারে `https://shahparanrownak.net/data/geo4.bin` খুলে দেখো। **403 / Forbidden** আসা উচিত। যদি ফাইল ডাউনলোড হয়ে যায়, তাহলে `.htaccess` ঠিকমতো আপলোড হয়নি।
 
 ## ৫. Cloudflare ব্যবহার করলে
 `app/bootstrap.php`-এ `const TRUST_CLOUDFLARE = false;` লাইনটা `true` করে দাও। তাহলে Cloudflare যে আসল ভিজিটর IP আর দেশ পাঠায়, সেটা ব্যবহার হবে। Cloudflare ছাড়া এটা `false`-ই রাখবে।
