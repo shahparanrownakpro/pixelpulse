@@ -1,7 +1,7 @@
 <?php
 /*
  * PixelPulse – lead form handler.
- * Saves each request to the database (visible in /admin/), keeps a CSV backup,
+ * Saves each request to the database (visible in the private dashboard), keeps a CSV backup,
  * and emails you a notification.
  *
  * SETUP: change these two lines.
@@ -75,7 +75,7 @@ $body = "New free tracking check request\n\n"
       . "Store:    {$lead['store']}\nEmail:    {$lead['email']}\nPlatform: {$lead['platform']}\n"
       . "Ad spend: {$lead['spend']}\nProblem:  {$lead['issue']}\nSetup:    {$lead['setup']}\nNotes:    {$lead['notes']}\n\n"
       . "Country:  $country\nSource:   $channel / $source\nLanded on: $landing\n"
-      . "Time:     " . date('Y-m-d H:i') . "\n\nOpen dashboard: https://" . ($_SERVER['HTTP_HOST'] ?? '') . "/admin/#leads\n";
+      . "Time:     " . date('Y-m-d H:i') . "\n\nOpen dashboard: https://" . ($_SERVER['HTTP_HOST'] ?? '') . "/pixelloadkori/#leads\n";
 $headers = "From: PixelPulse <" . FROM_EMAIL . ">\r\nReply-To: {$lead['email']}\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 @mail(TO_EMAIL, $subject, $body, $headers);
 

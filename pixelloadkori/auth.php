@@ -4,7 +4,7 @@ require __DIR__ . '/../app/bootstrap.php';
 
 session_name('pp_admin');
 session_set_cookie_params([
-    'lifetime' => 0, 'path' => rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/admin/x')), '/') . '/', 'httponly' => true, 'samesite' => 'Strict',
+    'lifetime' => 0, 'path' => rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/pixelloadkori/x')), '/') . '/', 'httponly' => true, 'samesite' => 'Strict',
     'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'),
 ]);
 session_start();

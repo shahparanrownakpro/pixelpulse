@@ -1,7 +1,6 @@
 # PixelPulse – search engines and AI assistants are welcome
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /app/
 Disallow: /data/
 Disallow: /send.php
